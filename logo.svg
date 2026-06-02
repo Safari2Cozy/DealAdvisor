@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none" role="img" aria-label="SNAG logo">
+  <!-- App icon mark -->
+  <rect width="56" height="56" x="4" y="4" rx="14" fill="#FF3D2E"/>
+  <circle cx="56" cy="8" r="28" fill="rgba(255,255,255,0.12)"/>
+  <text x="32" y="42" font-family="'Syne',sans-serif" font-size="32" font-weight="800"
+        fill="white" text-anchor="middle" dominant-baseline="auto">S</text>
+
+  <!-- Wordmark -->
+  <text x="76" y="46" font-family="'Syne',sans-serif" font-size="40" font-weight="800"
+        letter-spacing="-1" fill="#0D0D0D">SN</text>
+  <text x="154" y="46" font-family="'Syne',sans-serif" font-size="40" font-weight="800"
+        letter-spacing="-1" fill="#FF3D2E">A</text>
+  <text x="186" y="46" font-family="'Syne',sans-serif" font-size="40" font-weight="800"
+        letter-spacing="-1" fill="#0D0D0D">G</text>
+</svg>

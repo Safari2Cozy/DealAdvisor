@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SNAG — Discover local deals nearby. Save on food, retail, and services.">
+  <title>SNAG — Local Deals Discovery</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets (order matters: tokens → landing → app shell → screens) -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+
+  <!-- Grain texture overlay (purely decorative) -->
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════
+       LANDING / CASE STUDY PAGE
+  ══════════════════════════════════════════════ -->
+  <div id="landing">
+
+    <!-- Left: copy + CTA -->
+    <div class="land-left">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Local Deals Discovery Platform
+      </div>
+
+      <h1 class="land-title">
+        <span class="outline">Local Deals.</span>
+        <span class="solid">Discovered</span>
+        <span class="solid">Instantly.</span>
+      </h1>
+
+      <p class="land-desc">
+        A marketplace platform for discovering nearby offers from restaurants,
+        retail stores, and service providers — all in one place.
+      </p>
+
+      <button class="launch-btn" onclick="launchApp()">
+        <span class="launch-btn-icon" aria-hidden="true">📍</span>
+        Launch App Demo
+      </button>
+
+      <div class="land-meta">
+        <div class="meta-row">
+          <div class="meta-item">
+            <span class="meta-lbl">Role</span>
+            <span class="meta-val">Product &amp; Brand Designer</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-lbl">Platform</span>
+            <span class="meta-val">Web · Mobile</span>
+          </div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-item">
+            <span class="meta-lbl">Scope</span>
+            <span class="meta-val">UX · UI · Brand · Logo</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-lbl">Users</span>
+            <span class="meta-val">Consumers + Businesses</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: phone mockup preview -->
+    <div class="land-right" aria-hidden="true">
+      <div class="phone-wrap">
+        <div class="phone-glow"></div>
+        <div class="phone-shell">
+          <div class="phone-notch"></div>
+          <div class="phone-screen-preview">
+            <div class="preview-status">
+              <span>9:41</span><span>●●●</span>
+            </div>
+            <div class="preview-loc">
+              <div class="preview-pin"></div>
+              <div class="preview-loc-name">Midrand, GP ›</div>
+            </div>
+            <div class="preview-greet">
+              Hey there 👋<br><span>Deals near you</span>
+            </div>
+            <div class="preview-search">
+              <div class="preview-search-ico"></div>
+              <span style="font-size:11px;color:#BBB;font-family:var(--font-body)">Search deals nearby...</span>
+            </div>
+            <div class="preview-cats">
+              <div class="cat-pill on"  style="font-size:11px;padding:6px 12px">🍕 Food</div>
+              <div class="cat-pill off" style="font-size:11px;padding:6px 12px">🛍 Retail</div>
+              <div class="cat-pill off" style="font-size:11px;padding:6px 12px">✂️ Services</div>
+            </div>
+            <div class="preview-feat">
+              <div class="preview-feat-img">
+                <span style="font-size:32px">🍔</span>
+                <div class="preview-feat-badge">40% OFF</div>
+              </div>
+              <div class="preview-feat-body">
+                <div class="preview-feat-biz">Burger Republic · 1.2 km</div>
+                <div class="preview-feat-title">Burger + chips + drink combo</div>
+                <div class="preview-feat-price">
+                  R108 <span style="font-size:10px;color:#555;text-decoration:line-through;font-weight:400">R180</span>
+                </div>
+              </div>
+            </div>
+            <div class="preview-mini">
+              <div class="preview-mini-ico" style="background:#FFF3F0">🧖</div>
+              <div class="preview-mini-info">
+                <div class="preview-mini-name">Full Body Massage</div>
+                <div class="preview-mini-biz">Glow Spa · 800m</div>
+              </div>
+              <div class="preview-mini-pct">–35%</div>
+            </div>
+            <div class="preview-mini">
+              <div class="preview-mini-ico" style="background:#F0F7FF">📚</div>
+              <div class="preview-mini-info">
+                <div class="preview-mini-name">Buy 2 Get 1 Free</div>
+                <div class="preview-mini-biz">Bookworm · 2.1 km</div>
+              </div>
+              <div class="preview-mini-pct">–33%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /#landing -->
+
+
+  <!-- ══════════════════════════════════════════════
+       APP SHELL
+  ══════════════════════════════════════════════ -->
+  <div id="app" role="main">
+
+    <!-- Global status bar (hidden on detail screen) -->
+    <div class="status-bar" id="statusBar" aria-hidden="true">
+      <span id="clock">9:41</span>
+      <div class="status-icons"><span>●●●</span><span>📶</span><span>🔋</span></div>
+    </div>
+
+    <!-- ── SCREEN: EXPLORE (HOME) ────────────────────────── -->
+    <div class="screen active" id="screen-explore" role="region" aria-label="Explore deals">
+
+      <header class="top-nav">
+        <div class="top-nav-inner">
+          <div>
+            <div class="location-row">
+              <div class="pin" aria-hidden="true"></div>
+              <div>
+                <div class="loc-label">You're in</div>
+                <div class="loc-name">Midrand, GP ›</div>
+              </div>
+            </div>
+            <div class="greeting">Hey there 👋<br><span>Deals near you</span></div>
+          </div>
+          <div class="top-actions">
+            <button class="icon-btn" onclick="openNotifPanel()" aria-label="Notifications">
+              🔔
+              <div class="notif-badge" id="notifBadge" aria-live="polite">3</div>
+            </button>
+            <button class="icon-btn" onclick="navigateTo('screen-profile')" aria-label="Profile">👤</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="search-wrap">
+        <div class="search-bar">
+          <div class="search-ico" aria-hidden="true"></div>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search restaurants, retail, services..."
+            oninput="handleSearch(this.value)"
+            aria-label="Search deals"
+            autocomplete="off"
+          >
+          <button class="clear-btn" id="clearBtn" onclick="clearSearch()" aria-label="Clear search">✕</button>
+        </div>
+      </div>
+
+      <div class="cats-wrap" id="catWrap" role="list" aria-label="Deal categories"></div>
+
+      <!-- Default feed -->
+      <div id="mainContent">
+        <div class="sec-label">
+          <span class="sec-title">⭐ Featured Deal</span>
+        </div>
+        <div class="featured-wrap" id="featuredWrap"></div>
+
+        <div class="sec-label" style="margin-top:16px">
+          <span class="sec-title">🔥 Nearby Deals</span>
+          <button class="sec-link" onclick="navigateTo('screen-nearby')">See All</button>
+        </div>
+        <div class="deals-list" id="dealsList"></div>
+      </div>
+
+      <!-- Search results (shown when query active) -->
+      <div id="searchContent" style="display:none" aria-live="polite">
+        <div class="sec-label">
+          <span class="sec-title" id="searchResultsLabel">Results</span>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
+    </div><!-- /#screen-explore -->
+
+
+    <!-- ── SCREEN: NEARBY ────────────────────────────────── -->
+    <div class="screen" id="screen-nearby" role="region" aria-label="Nearby deals">
+
+      <div class="status-bar" aria-hidden="true">
+        <span id="clock2">9:41</span>
+        <div class="status-icons"><span>●●●</span><span>📶</span><span>🔋</span></div>
+      </div>
+
+      <div class="nearby-header">
+        <div class="nearby-title">Nearby Deals 📍</div>
+        <div class="nearby-sub" id="nearbyCount">9 deals within 5 km</div>
+      </div>
+
+      <div class="sort-bar" id="sortBar" role="group" aria-label="Sort options">
+        <button class="sort-pill on"  onclick="setSort('nearest',this)">📍 Nearest</button>
+        <button class="sort-pill off" onclick="setSort('saving',this)">💰 Best Saving</button>
+        <button class="sort-pill off" onclick="setSort('expiring',this)">⏰ Expiring Soon</button>
+        <button class="sort-pill off" onclick="setSort('popular',this)">🔥 Popular</button>
+      </div>
+
+      <div class="map-container" onclick="UI.showToast('🗺️ Full map view coming soon!')" role="img" aria-label="Map of nearby deals">
+        <div class="map-canvas" id="mapCanvas"></div>
+      </div>
+
+      <div class="deals-list" id="nearbyList"></div>
+
+    </div><!-- /#screen-nearby -->
+
+
+    <!-- ── SCREEN: SAVED ─────────────────────────────────── -->
+    <div class="screen" id="screen-saved" role="region" aria-label="Saved deals">
+
+      <div class="status-bar" aria-hidden="true">
+        <span id="clock3">9:41</span>
+        <div class="status-icons"><span>●●●</span><span>📶</span><span>🔋</span></div>
+      </div>
+
+      <div class="saved-header">
+        <div class="saved-title">Saved Deals ⭐</div>
+        <div class="saved-sub" id="savedSubtitle">Your bookmarked offers</div>
+      </div>
+
+      <div class="saved-stats" aria-label="Savings summary">
+        <div class="stat-item">
+          <div class="stat-val" id="statSaved">0</div>
+          <div class="stat-label">Saved</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statSaved2">R0</div>
+          <div class="stat-label">Potential Savings</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statRedeemed">0</div>
+          <div class="stat-label">Redeemed</div>
+        </div>
+      </div>
+
+      <div id="savedContent"></div>
+
+    </div><!-- /#screen-saved -->
+
+
+    <!-- ── SCREEN: PROFILE ───────────────────────────────── -->
+    <div class="screen" id="screen-profile" role="region" aria-label="Profile">
+
+      <div class="status-bar" aria-hidden="true">
+        <span id="clock4">9:41</span>
+        <div class="status-icons"><span>●●●</span><span>📶</span><span>🔋</span></div>
+      </div>
+
+      <div style="overflow-y:auto;flex:1">
+        <div class="profile-screen-inner">
+
+          <div class="profile-hero">
+            <div class="avatar" aria-hidden="true">😊</div>
+            <div class="profile-name">Snag User</div>
+            <div class="profile-tag">Member since June 2026 · Midrand</div>
+            <div class="profile-badges">
+              <div class="p-badge">🔥 Deal Hunter</div>
+              <div class="p-badge">⭐ 12 Redeemed</div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <div class="profile-sec-title">My Activity</div>
+            <div class="profile-row" onclick="navigateTo('screen-saved')">
+              <div class="profile-row-icon" style="background:#FFF3F0">⭐</div>
+              <div class="profile-row-text">
+                <div class="profile-row-name">Saved Deals</div>
+                <div class="profile-row-sub" id="savedCountLabel">0 deals saved</div>
+              </div>
+              <div class="profile-row-chev">›</div>
+            </div>
+            <div class="profile-row" onclick="UI.showToast('📜 Redeem history coming soon!')">
+              <div class="profile-row-icon" style="background:#F0FFF4">✅</div>
+              <div class="profile-row-text">
+                <div class="profile-row-name">Redemption History</div>
+                <div class="profile-row-sub">View past deals</div>
+              </div>
+              <div class="profile-row-chev">›</div>
+            </div>
+            <div class="profile-row" onclick="UI.showToast('💰 Savings tracker coming soon!')">
+              <div class="profile-row-icon" style="background:#FFFBF0">💰</div>
+              <div class="profile-row-text">
+                <div class="profile-row-name">Total Savings</div>
+                <div class="profile-row-sub">Track your savings</div>
+              </div>
+              <div class="profile-row-chev">›</div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <div class="profile-sec-title">Preferences</div>
+            <div class="pref-row">
+              <span class="pref-label">📍 Location Deals</span>
+              <button class="toggle on" onclick="this.classList.toggle('on')" aria-label="Toggle location deals"></button>
+            </div>
+            <div class="pref-row">
+              <span class="pref-label">🔔 Deal Alerts</span>
+              <button class="toggle on" onclick="this.classList.toggle('on')" aria-label="Toggle deal alerts"></button>
+            </div>
+            <div class="pref-row">
+              <span class="pref-label">⏰ Expiry Reminders</span>
+              <button class="toggle on" onclick="this.classList.toggle('on')" aria-label="Toggle expiry reminders"></button>
+            </div>
+            <div class="pref-row">
+              <span class="pref-label">📧 Email Newsletter</span>
+              <button class="toggle" onclick="this.classList.toggle('on')" aria-label="Toggle email newsletter"></button>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <div class="profile-sec-title">Categories I Follow</div>
+            <div class="profile-row" onclick="UI.showToast('Category preferences coming soon!')">
+              <div class="profile-row-icon" style="background:#FFF3F0">🍕</div>
+              <div class="profile-row-text">
+                <div class="profile-row-name">Food &amp; Drink</div>
+                <div class="profile-row-sub">Following</div>
+              </div>
+              <div class="profile-row-chev">✓</div>
+            </div>
+            <div class="profile-row" onclick="UI.showToast('Category preferences coming soon!')">
+              <div class="profile-row-icon" style="background:#F0F7FF">🛍</div>
+              <div class="profile-row-text">
+                <div class="profile-row-name">Retail</div>
+                <div class="profile-row-sub">Following</div>
+              </div>
+              <div class="profile-row-chev">✓</div>
+            </div>
+            <div class="profile-row" onclick="UI.showToast('Category preferences coming soon!')">
+              <div class="profile-row-icon" style="background:#F0FFF4">✂️</div>
+              <div class="profile-row-text">
+                <div class="profile-row-name">Services</div>
+                <div class="profile-row-sub">Following</div>
+              </div>
+              <div class="profile-row-chev">✓</div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <div class="profile-sec-title">Account</div>
+            <div class="profile-row" onclick="UI.showToast('Settings coming soon!')">
+              <div class="profile-row-icon" style="background:#F5F5F5">⚙️</div>
+              <div class="profile-row-text">
+                <div class="profile-row-name">Settings</div>
+                <div class="profile-row-sub">Privacy, notifications</div>
+              </div>
+              <div class="profile-row-chev">›</div>
+            </div>
+            <div class="profile-row" onclick="UI.showToast('Help &amp; Support coming soon!')">
+              <div class="profile-row-icon" style="background:#F5F5F5">❓</div>
+              <div class="profile-row-text">
+                <div class="profile-row-name">Help &amp; Support</div>
+                <div class="profile-row-sub">FAQs, contact us</div>
+              </div>
+              <div class="profile-row-chev">›</div>
+            </div>
+            <div class="profile-row" onclick="exitApp()">
+              <div class="profile-row-icon" style="background:#FFF3F0">🚪</div>
+              <div class="profile-row-text">
+                <div class="profile-row-name">Back to Case Study</div>
+                <div class="profile-row-sub">Return to landing page</div>
+              </div>
+              <div class="profile-row-chev">›</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /#screen-profile -->
+
+
+    <!-- ── SCREEN: DEAL DETAIL ───────────────────────────── -->
+    <div class="screen" id="screen-detail" role="region" aria-label="Deal detail">
+      <div class="detail-header">
+        <button class="back-btn" onclick="goBack()" aria-label="Go back">←</button>
+        <div class="detail-title-top" id="detailTitleTop">Deal Details</div>
+        <button class="icon-btn" onclick="shareCurrentDeal()" aria-label="Share deal">📤</button>
+      </div>
+      <div style="overflow-y:auto;flex:1" id="detailScrollArea">
+        <div id="detailContent"></div>
+      </div>
+    </div>
+
+
+    <!-- ── BOTTOM NAVIGATION ─────────────────────────────── -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
+      <button class="nav-item on" id="nav-explore" onclick="navigateTo('screen-explore')" aria-label="Explore">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <rect x="2"  y="2"  width="7" height="7" rx="2" stroke="#AAA" stroke-width="1.5"/>
+          <rect x="13" y="2"  width="7" height="7" rx="2" stroke="#AAA" stroke-width="1.5"/>
+          <rect x="2"  y="13" width="7" height="7" rx="2" stroke="#AAA" stroke-width="1.5"/>
+          <rect x="13" y="13" width="7" height="7" rx="2" stroke="#AAA" stroke-width="1.5"/>
+        </svg>
+        <span class="nav-label">Explore</span>
+      </button>
+      <button class="nav-item" id="nav-nearby" onclick="navigateTo('screen-nearby')" aria-label="Nearby">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <circle cx="11" cy="10" r="6" stroke="#AAA" stroke-width="1.5"/>
+          <path d="M11 2v2M11 18v2M2 11h2M18 11h2" stroke="#AAA" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="nav-label">Nearby</span>
+      </button>
+      <button class="nav-item" id="nav-saved" onclick="navigateTo('screen-saved')" aria-label="Saved deals">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <path d="M11 3L13.5 8 19 8.5 15 12.5 16.5 18 11 15 5.5 18 7 12.5 3 8.5 8.5 8Z"
+                stroke="#AAA" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="nav-label">Saved</span>
+      </button>
+      <button class="nav-item" id="nav-profile" onclick="navigateTo('screen-profile')" aria-label="Profile">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <circle cx="11" cy="8" r="4" stroke="#AAA" stroke-width="1.5"/>
+          <path d="M3 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#AAA" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="nav-label">Profile</span>
+      </button>
+    </nav>
+
+  </div><!-- /#app -->
+
+
+  <!-- ══════════════════════════════════════════════
+       OVERLAYS (outside #app so they cover everything)
+  ══════════════════════════════════════════════ -->
+
+  <!-- Notification panel -->
+  <div class="notif-panel-overlay" id="notifOverlay" onclick="closeNotifPanel()" aria-hidden="true"></div>
+  <aside class="notif-panel" id="notifPanel" aria-label="Notifications" aria-modal="true">
+    <div class="notif-panel-head">
+      <div class="notif-panel-title">Notifications</div>
+      <button class="notif-close" onclick="closeNotifPanel()" aria-label="Close notifications">✕</button>
+    </div>
+    <div class="notif-list" id="notifList" role="list"></div>
+  </aside>
+
+  <!-- Redeem bottom-sheet modal -->
+  <div class="modal-overlay" id="redeemModal" onclick="closeRedeemModal(event)" role="dialog" aria-modal="true" aria-labelledby="redeemTitle">
+    <div class="modal">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-title"  id="redeemTitle">Redeem Deal</div>
+      <div class="modal-sub"   id="redeemBiz">Show this code at the counter</div>
+      <div class="modal-code"  id="redeemCode">SNAG-XXXX</div>
+      <div class="modal-instructions">
+        Present this code to the cashier or scan at the till.
+        Valid for one use only. Cannot be combined with other offers.
+      </div>
+      <button class="modal-confirm-btn" id="redeemConfirmBtn" onclick="confirmRedeem()">
+        ✓ Mark as Redeemed
+      </button>
+      <button class="modal-cancel" onclick="document.getElementById('redeemModal').classList.remove('open')">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- ══════════════════════════════════════════════
+       JAVASCRIPT (load order: data → ui → detail → map → state)
+  ══════════════════════════════════════════════ -->
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/detail.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/state.js"></script>
+
+</body>
+</html>
